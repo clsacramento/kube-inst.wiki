@@ -63,10 +63,11 @@ I evaluated both and really liked some of the built in features of OpenShift but
 - Can be used more like a framework than a PaaS (more flexible)
 
 ### Bad
-Some of the downsides of going with upstream Kubernetes are
-Need to layer your own PaaS solution if that's what you want (Dies, redspread etc.)
-Need to manage your own releases and upgrades
-Paid support comes from third party (CoreOS, etc.)
+- Some of the downsides of going with upstream Kubernetes are
+- Need to layer your own PaaS solution if that's what you want (Dies, redspread etc.)
+- Need to manage your own releases and upgrades
+- Paid support comes from third party (CoreOS, etc.)
+
 There are lots (maybe too many) ways to get started with up stream Kuberenetse. I think the main difference is with Kubernetes you'll start from a basic system with some methodologies for deploying/managing applications. With OpenShift you have a complete opinionated solution that is only guaranteed to work under certain constrains. If your requirements match the use case of OpenShift then it's a great solution.
 
 
