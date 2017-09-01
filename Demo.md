@@ -80,6 +80,8 @@ SSH to the master:
 		kubectl get pods -o wide
 		ssh -i key.pem <node>
 		Go to https://openstack.lab/project/instances/ and shut off node
+                --> https://hos.galwaycoe.org/project/instances/
+
 	# Kubernetes will detect the node die and migrate the pod... But this scheduling may take 5 minutes or so after detection, but is configureable
 
 	So here, I should find something to talk about to spend the 5 minutes so we can check the pod migration
