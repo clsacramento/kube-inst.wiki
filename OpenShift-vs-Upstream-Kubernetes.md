@@ -1,9 +1,9 @@
 # Openshift vs Upstream kubernetes
 
-## Platoforms
+## Openshift Platoforms
 OpenShift is Red Hat’s enterprise Kubernetes distribution, available as both a commercial software solution (OpenShift Container Platform, available to run on OpenStack, VMware, AWS, GCP, Azure and any platform that delivers RHEL 7) and a public cloud service (OpenShift Dedicated and OpenShift Online). 
 
-## Security features implications
+## Openshift Security features implications
 
 In addition to the additional API entities, as mentioned by @SteveS, Openshift also has advanced security concepts.
 
@@ -14,35 +14,53 @@ This can be very helpful when running in an Enterprise context with specific req
 ## Features chart
 
 FEATURE	KUBERNETES	OPENSHIFT ORIGIN	OPENSHIFT CONTAINER PLATFORM
-Multi-host container scheduling			
-Self-service provisioning			
-Service-discovery			
-Persistent storage			
+Multi-host container scheduling 
+	
+Self-service provisioning  
+
+Service-discovery 
+Persistent storage		
+
 Multi-tenancy			
+
 Collaboration			
+
 Networking			
+
 Image registry			
+
 Monitoring			
+
 Log aggregation			
+
 CI/CD and DevOps			
+
 Application services (databases, runtimes, …)			
+
 Middleware services			
+
 Built-in operational management			
+
 Enterprise-grade operating system			
+
 100% Open Source			
+
 Community support			
+
 Enterprise 24/7 Support			
+
 Security response team			
+
 Stable Lifecycle (7 years)			
 
 ## Going with upstream kubernetes
 
 I evaluated both and really liked some of the built in features of OpenShift but went with Kubernetes for the following reasons.
 ### Good
-More flexible
-Can stay up to date with the rapid development of up stream Kubernetes
-Broader community of users and more example applications
-Can be used more like a framework than a PaaS (more flexible)
+- More flexible (can benefit of all plugins/drivers for kubernetes, while on OpenShift is is fixed)
+- Can stay up to date with the rapid development of up stream Kubernetes
+- Broader community of users and more example applications
+- Can be used more like a framework than a PaaS (more flexible)
 
 ### Bad
 Some of the downsides of going with upstream Kubernetes are
