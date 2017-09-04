@@ -1,6 +1,11 @@
 # Kubernetes Demo
 
-Explain I will show some of the use cases, not all is ready...
+Before starting with Kubernetes, some Docker basics...
+
+## Build and run yours first app locally
+
+https://docs.docker.com/get-started/part2/#build-the-app
+
 
 ## 1) Container Placement
 
