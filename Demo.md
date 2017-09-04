@@ -38,7 +38,7 @@ Go to the deployments, then to replicaset.
 	In there find the Node Port given to the service
 
 ~~~
-	$ kubectl get svc -l app=firstapp
+$ kubectl get svc -l app=firstapp
 NAME       CLUSTER-IP      EXTERNAL-IP   PORT(S)         AGE
 firstapp   10.254.174.89   <pending>     678:30028/
 ~~~
