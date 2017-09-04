@@ -37,9 +37,11 @@ Refresh few times until it is running
 Go to the deployments, then to replicaset.
 	In there find the Node Port given to the service
 
+~~~
 	$ kubectl get svc -l app=firstapp
 NAME       CLUSTER-IP      EXTERNAL-IP   PORT(S)         AGE
 firstapp   10.254.174.89   <pending>     678:30028/
+~~~
 
 Connect to the host on that port: http://apps.k8s.galwaycoe.org:30028
 
