@@ -109,3 +109,10 @@ So lets scale our app to get some redundancy.
 		With kubectl show this corresponds to the name of the pod
 		with curl it is easier to see: curl http://apps.k8s.galwaycoe.org:30028/ | grep HOSTNAME
 		
+## Horizontal Auto Scaling
+
+https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+
+## Configmaps
+
+https://kubernetes.io/docs/tutorials/configuration/configure-redis-using-configmap/
