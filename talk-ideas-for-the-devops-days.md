@@ -14,8 +14,17 @@ In this session you will learn and see a demonstration of main Kubernetes featur
  - Rolling updates
  - Assigning Pods to Nodes
 
-## kubernetes federation
+## Kubernetes Federation
 sounds more like an exciting topic but will require some work on our side. Should not be too difficult as I already tested the federation between Azure and Google... If we could run that on 1.8 we could show pods being deployed according to conditions that you specify like price performance of the cloud provider.
+
+### Abstract
+Have you ever bought the idea of an Hybrid Cloud that would allow you to run your workload anywhere and you ended up confused and not finding a way to implement it? Cloud burst, high availability, multi-cloud, all so nice, but how do you do it in practice? Fear no more, Kubernetes Federation is what you've been looking for.
+Kubernetes Federation makes it easy to manage multiple clusters. Federation provides the ability to keep resources in multiple clusters in sync. For example, you can ensure that the same deployment exists in multiple clusters. 
+In this session we will show how to setup kubernetes federation to interconnect to kubernetes cluster running in different clouds. Then we will show how to use the federation for the following scenarios:
+- Run the backend and the frontend of an application in different clouds but managing then from a single control plane
+- How to provide fault tolerance by spreading an application across two clouds.
+- How to scale your application by using resources from a different cloud (cloudburst)
+- How to schedule a workload to an specific cloud based on cloud provider conditions such as price, performance, capabilities
 
 ## Deep-dive on something
 Select one kubernetes topic and present deep dive showing everything with a lot of details, for example:
