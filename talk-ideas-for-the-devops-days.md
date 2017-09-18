@@ -22,9 +22,9 @@ Have you ever bought the idea of an Hybrid Cloud that would allow you to run you
 Kubernetes Federation makes it easy to manage multiple clusters. Federation provides the ability to keep resources in multiple clusters in sync. For example, you can ensure that the same deployment exists in multiple clusters. 
 In this session we will show how to setup kubernetes federation to interconnect to kubernetes cluster running in different clouds. Then we will show how to use the federation for the following scenarios:
 - Run the backend and the frontend of an application in different clouds but managing then from a single control plane
-- How to provide fault tolerance by spreading an application across two clouds.
-- How to scale your application by using resources from a different cloud (cloudburst)
-- How to schedule a workload to an specific cloud based on cloud provider conditions such as price, performance, capabilities
+- Improve fault tolerance by spreading an application across two clouds.
+- Scale your application to deal with increased load by using resources from a different cloud (cloudburst)
+- Schedule workload to an specific cloud based on cloud provider conditions such as price, performance, capabilities
 
 ## Deep-dive on something
 Select one kubernetes topic and present deep dive showing everything with a lot of details, for example:
