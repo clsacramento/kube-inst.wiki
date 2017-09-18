@@ -6,7 +6,7 @@ Risk is: demo may not work because of network or something.
 May be too basic so there might be competitors... But we can still submit...
 
 ### Abstract
-In this session you will learn and see a demonstration of main Kubernetes features. You will learn how to perform basic operations on kubernetes while seeing it on a live demo. The presentation will include an overview of Kubernetes and its architecture. The features that will be shown/demonstrated are:
+If you've been meaning to have a look at kubernetes but haven't had the chance to get your hands dirty yet, this session is for you. You will learn about some of the coolest kubernetes feature and how to perform basic operations while seeing it on a live demo. The presentation will include an overview of Kubernetes and its architecture. The features that will be shown/demonstrated are:
  - Creating an app from the Dashboard
  - Kubernetes CLI overview
  - Self healing
