@@ -20,6 +20,7 @@ sounds more like an exciting topic but will require some work on our side. Shoul
 
 ### Abstract
 Have you ever bought the idea of an Hybrid Cloud that would allow you to run your workload anywhere and you ended up confused and not finding a way to implement it? Cloud burst, high availability, multi-cloud, all so nice, but how do you do it in practice? Fear no more, Kubernetes Federation is what you've been looking for.
+
 Kubernetes Federation makes it easy to manage multiple clusters. Federation provides the ability to keep resources in multiple clusters in sync. For example, you can ensure that the same deployment exists in multiple clusters. 
 In this session we will show how to setup kubernetes federation to interconnect to kubernetes clusters running in different clouds. Then we will show how to use federation for the following scenarios:
 - Run the backend and the frontend of an application in different clouds but managing them from a single control plane
@@ -30,7 +31,9 @@ In this session we will show how to setup kubernetes federation to interconnect 
 ### Federation abstract v2
 
 Hybrid Cloud is awesome, but running applications across multiple clouds can be difficult. Features like Cloud bursting, high availability, federation etc. require highly skilled technical experts to deploy and manage - wouldn’t it be great if there was a tool that could help? Fear no more, Kubernetes Federation is what you've been looking for. 
-Kubernetes Federation makes it easy to manage and synchronise multiple clusters providing a single interface to manage applications running across different sites.
+
+Kubernetes Federation makes it easy to manage and synchronise multiple clusters, enabling businesses to efficiently and cost-effectively deploy and manage applications across cloud providers and physical data centers.
+
 In this session we will show how to setup Kubernetes Federation to interconnect Kubernetes clusters running in different clouds and  also demonstrate how to use Federation for the following scenarios:
 - Run the backend and frontend of an application in different clouds whilst managing them from a single control plane
 - Improve fault tolerance by distributing an application across two clouds
