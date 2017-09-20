@@ -30,8 +30,7 @@ In this session we will show how to setup kubernetes federation to interconnect 
 ### Federation abstract v2
 
 Hybrid Cloud is awesome, but running applications across multiple clouds can be difficult. Features like Cloud bursting, high availability, federation etc. require highly skilled technical experts to deploy and manage - wouldn’t it be great if there was a tool that could help? Fear no more, Kubernetes Federation is what you've been looking for. 
-Kubernetes Federation makes it easy to manage and synchronise multiple clusters making it possible to simply run applications anywhere.
-Allowing you to achieve true multi-cloud experience.
+Kubernetes Federation makes it easy to manage and synchronise multiple clusters providing a single interface to manage applications running across different sites.
 In this session we will show how to setup Kubernetes Federation to interconnect Kubernetes clusters running in different clouds and  also demonstrate how to use Federation for the following scenarios:
 - Run the backend and frontend of an application in different clouds whilst managing them from a single control plane
 - Improve fault tolerance by distributing an application across two clouds
