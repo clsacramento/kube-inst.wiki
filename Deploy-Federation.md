@@ -9,23 +9,42 @@
     $ sudo cp kubernetes/client/bin/kubefed /usr/local/bin
     $ sudo chmod +x /usr/local/bin/kubefed
 
-## Create a service for internal etcd in order for CoreDNS to communicate with it.
-    $ cat etcd-service.yaml
-    kind: Service
-    apiVersion: v1
-    metadata:
-      name: etcd
-      namespace: kube-system
-    spec:
-      selector:
-        component: etcd
-      ports:
-      - protocol: TCP
-        port: 2379
-        targetPort: 2379
+## Setup etcd-operator
+1. Clone etcd-operator repo
+```
+git clone https://github.com/coreos/etcd-operator.git
+```
 
-    $ kubectl apply -f etcd-service.yaml
+2. Setup RBAC rules
+```
+$ kubectl config use-context kubernetes
+$ etcd-operator/example/rbac/create_role.sh
+```
 
+3. Create a deployment for etcd operator
+```
+$ kubectl create -f etcd-operator/example/deployment.yaml
+```
+
+4. Check if etcd operator created a Kubernetes Custom Resource Definition (CRD)
+```
+$ kubectl get customresourcedefinitions
+NAME                                    AGE
+etcdclusters.etcd.database.coreos.com   18s
+```
+
+# Setup an etcd cluster
+1. Create an etcd cluster
+```
+$ kubectl create -f etcd-operator/example/example-etcd-cluster.yaml
+```
+
+2. Test if it is working
+```
+$ kubectl run --rm -i --tty fun --image quay.io/coreos/etcd --restart=Never -- /bin/sh
+/ # ETCDCTL_API=3 etcdctl --endpoints http://example-etcd-cluster-client:2379 put foo bar
+OK
+```
 ## Deploy CoreDNS
     $ cat Values.yaml
     isClusterService: false
@@ -37,14 +56,14 @@
         enabled: true
         zones:
         - "example.com."
-        endpoint: "http://etcd.kube-system:2379"
+        endpoint: "http://example-etcd-cluster-client:2379"
 
     $ helm install --namespace kube-system --name coredns -f Values.yaml stable/coredns
 
 ## Create CoreDNS configuration file:
     $ cat coredns-provider.conf
     [Global]
-    etcd-endpoints = http://etcd.kube-system:2379
+    etcd-endpoints = http://example-etcd-cluster-client:2379
     zones = example.com.
     coredns-endpoints = 10.1.0.17:30267
 
@@ -153,5 +172,5 @@ $ sudo reboot
 ```
 
 ## Join all clusters
-    $ kubefed --context=federation join kubernetes --cluster-context=kubernetes --host-cluster-context=kubernetes --v=8
-    $ kubefed --context=federation join azure --cluster-context=azure --host-cluster-context=kubernetes --v=8
+    $ kubefed --context=federation join kubernetes --cluster-context=kubernetes --host-cluster-context=kubernetes
+    $ kubefed --context=federation join azure --cluster-context=azure --host-cluster-context=kubernetes
