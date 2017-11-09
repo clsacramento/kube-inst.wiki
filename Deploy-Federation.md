@@ -58,7 +58,7 @@ OK
         - "example.com."
         endpoint: "http://example-etcd-cluster-client:2379"
 
-    $ helm install --namespace kube-system --name coredns -f Values.yaml stable/coredns
+    $ helm install --name coredns -f Values.yaml stable/coredns
 
 ## Create CoreDNS configuration file:
     $ cat coredns-provider.conf
