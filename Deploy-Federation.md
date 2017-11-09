@@ -121,8 +121,10 @@ The final result should be something similar to the following:
 
 1. Create a Permissive Cluster Role binding in Azure
 
+```
     $ kubectl create clusterrolebinding permissive-binding   --clusterrole=cluster-admin   --user=client --user=kubeconfig   --group=system:serviceaccounts
     clusterrolebinding "permissive-binding" created
+```
 
 Note: without the permissive binding, you'll encounter an error like:
 
@@ -130,19 +132,25 @@ Note: without the permissive binding, you'll encounter an error like:
 
 2. Configure the apiserver for RBAC. Edit ```/etc/kubernetes/manifests/kube-apiserver.yaml``` to start the apiserver with ```--authorization-mode=RBAC```:
 
-    spec:
-      hostNetwork: true
-      containers:
-        - name: "kube-apiserver"
-          image: "gcrio.azureedge.net/google_containers/hyperkube-amd64:v1.7.7"
-          command:
-            - "/hyperkube"
-            - "apiserver"
-            - "--authorization-mode=RBAC"
+```
+[...]
+spec:
+  hostNetwork: true
+  containers:
+    - name: "kube-apiserver"
+      image: "gcrio.azureedge.net/google_containers/hyperkube-amd64:v1.7.7"
+      command:
+        - "/hyperkube"
+        - "apiserver"
+        - "--authorization-mode=RBAC"
+[...]
+```
 
 3. Reboot
 
-    $ sudo reboot
+```
+$ sudo reboot
+```
 
 ## Join all clusters
     $ kubefed --context=federation join kubernetes --cluster-context=kubernetes --host-cluster-context=kubernetes --v=8
