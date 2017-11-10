@@ -172,6 +172,6 @@ $ sudo reboot
 ```
 
 ## Join all clusters
-    $ kubectl config use-context=federation
+    $ kubectl config use-context federation
     $ kubefed --context=federation join kubernetes --cluster-context=kubernetes --host-cluster-context=kubernetes
     $ kubefed --context=federation join azure --cluster-context=azure --host-cluster-context=kubernetes
