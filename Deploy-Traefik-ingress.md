@@ -19,6 +19,16 @@ Using deamonset
 $ kubectl apply -f https://raw.githubusercontent.com/containous/traefik/master/examples/k8s/traefik-ds.yaml
 ```
 
+## Check the pods
+```
+$ kubectl --namespace=kube-system get pods
+```
+
+## Deploy Traefik UI
+```
+$ kubectl apply -f https://raw.githubusercontent.com/containous/traefik/master/examples/k8s/ui.yaml
+```
+
 # Examples
 
 ## Name based routing
