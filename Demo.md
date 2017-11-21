@@ -2,10 +2,77 @@
 
 Before starting with Kubernetes, some Docker basics...
 
-## Build and run yours first app locally
+## Build and run your first app locally
 
-https://docs.docker.com/get-started/part2/#build-the-app
+Source: https://docs.docker.com/get-started/part2/#build-the-app
 
+### Create a Docker image of simple app
+Create a directory to create the required files:
+~~~
+mkdir firstapp
+cd firstapp
+~~~
+Create a Dockerfile with the following content:
+~~~
+# Use an official Python runtime as a parent image
+FROM python:2.7-slim
+# Set the working directory to /app
+WORKDIR /app
+
+# Copy the current directory contents into the container at /app
+ADD . /app
+# Install any needed packages specified in requirements.txt
+ENV https_proxy http://172.16.1.5:8080
+RUN pip install -r requirements.txt
+ENV https_proxy ""
+
+# Make port 80 available to the world outside this container
+EXPOSE 80
+
+# Define environment variable
+ENV NAME World
+
+# Run app.py when the container launches
+CMD ["python", "app.py"]
+~~~
+
+Add a file with the app code, app.py:
+~~~
+from flask import Flask
+from redis import Redis, RedisError
+import os
+import socket
+
+# Connect to Redis
+redis = Redis(host="redis", db=0, socket_connect_timeout=2, socket_timeout=2)
+app = Flask(__name__)
+
+@app.route("/")
+def hello():
+    try:
+        visits = redis.incr("counter")
+    except RedisError:
+        visits = "<i>cannot connect to Redis, counter disabled</i>"
+    html = "<h3>Hello {name}!</h3>" \
+           "<b>Hostname:</b> {hostname}<br/>" \
+           "<b>Visits:</b> {visits}"
+    return html.format(name=os.getenv("NAME", "world"), hostname=socket.gethostname(), visits=visits)
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=80)
+~~~
+
+Create a file with the app dependencies, requirements.txt
+~~~
+Flask
+Redis
+~~~
+
+Check the files created:
+~~~
+$ ls
+Dockerfile app.py requirements.txt
+~~~
 
 ## 1) Container Placement
 
