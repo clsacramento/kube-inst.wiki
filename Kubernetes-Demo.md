@@ -12,7 +12,7 @@ In this step, you will create a Docker image of simple app.
 ### Requirdemnts
 Docker is installed in the system.
 
-### Create a directory to create the required files:
+### Create a directory to contain the required files:
 ~~~
 mkdir firstapp
 cd firstapp
