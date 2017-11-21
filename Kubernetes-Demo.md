@@ -1,18 +1,23 @@
-# Kubernetes Demo
+Getting started with Kubernetes.
+
+# Docker quick review
 
 Before starting with Kubernetes, some Docker basics...
-
-## Build and run your first app locally
-
 Source: https://docs.docker.com/get-started/part2/#build-the-app
 
-### Create a Docker image of simple app
-Create a directory to create the required files:
+## Building your first app with Docker
+
+In this step, you will create a Docker image of simple app.
+
+### Requirdemnts
+Docker is installed in the system.
+
+### Create a directory to create the required files:
 ~~~
 mkdir firstapp
 cd firstapp
 ~~~
-Create a Dockerfile with the following content:
+### Create a Dockerfile with the following content:
 ~~~
 # Use an official Python runtime as a parent image
 FROM python:2.7-slim
@@ -36,7 +41,7 @@ ENV NAME World
 CMD ["python", "app.py"]
 ~~~
 
-Add a file with the app code, app.py:
+### Add a file with the app code, app.py:
 ~~~
 from flask import Flask
 from redis import Redis, RedisError
@@ -62,17 +67,55 @@ if __name__ == "__main__":
     app.run(host='0.0.0.0', port=80)
 ~~~
 
-Create a file with the app dependencies, requirements.txt
+### Create a file with the app dependencies, requirements.txt
 ~~~
 Flask
 Redis
 ~~~
 
-Check the files created:
+### Check the files created:
 ~~~
 $ ls
 Dockerfile app.py requirements.txt
 ~~~
+
+### Build the app
+~~~
+$ docker build -t firstapp .
+Sending build context to Docker daemon  4.608kB
+Step 1/7 : FROM python:2.7-slim
+2.7-slim: Pulling from library/python
+ad74af05f5a2: Pull complete 
+8812637047e3: Pull complete 
+be169522399f: Pull complete 
+286703095347: Pull complete 
+Digest: sha256:5d668aa50cac534b08df02d942a6d1e9e71b38da9386ee54b3312be0af138469
+Status: Downloaded newer image for python:2.7-slim
+ ---> 451c85955bc2
+Step 2/7 : WORKDIR /app
+...<output omitted>
+ ---> Running in c9c94769c76c
+ ---> 6a14028fa48d
+Removing intermediate container c9c94769c76c
+Step 7/7 : CMD python app.py
+ ---> Running in 1275d52850ec
+ ---> 5c4528f3de21
+Removing intermediate container 1275d52850ec
+Successfully built 5c4528f3de21
+Successfully tagged firstapp:latest
+~~~
+
+## Running the app locally with Docker
+~~~
+$ docker images
+REPOSITORY           TAG                 IMAGE ID            CREATED             SIZE
+firstapp             latest              5c4528f3de21        8 minutes ago       194MB
+
+$ docker run -p 4000:80 firstapp
+ * Running on http://0.0.0.0:80/ (Press CTRL+C to quit)
+~~~
+
+ - Access the app browsing to http://locahost:4000
 
 ## 1) Container Placement
 
